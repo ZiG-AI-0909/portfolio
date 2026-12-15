@@ -36,6 +36,7 @@ export const productLinks = {
   },
   sudarshan: {
     live: "https://aisudarshanpipes.vercel.app/",
+    demo: "https://aisudarshanpipes.vercel.app/demo",
   },
   bangles: {
     live: "https://karnatakabanglestore.com/",

@@ -41,19 +41,22 @@ export const products: Product[] = [
     slug: "sudarshan-pipes-ai-assistant",
     index: "01",
     name: "Sudarshan Pipes AI Assistant",
-    kind: "Multi-tenant WhatsApp business automation suite",
+    kind: "Multi-tenant WhatsApp + factory operations automation suite",
     accentVar: "--sud",
     problem:
       "Sudarshan Pipes (SEPL) needed one place to run WhatsApp outreach and customer replies, read tender BOQs, prepare GST quotations and onboard vendors and technicians, instead of spreading that work across phones, spreadsheets and paper forms.",
     summary: (
       <>
-        Built for Sudarshan Pipes (SEPL), a PVC and HDPE pipe manufacturer in Bengaluru. It began as a WhatsApp
-        bulk-messaging tool with an AI chatbot and grew into an internal operations suite: campaigns, an AI-powered inbox,
-        reading tender BOQs, generating quotations, vendor KYC, and staff and technician registration.
+        Built for Sudarshan Pipes (SEPL), a PVC and HDPE pipe manufacturer in Bengaluru. I built the whole thing alone,
+        with no team: every part of the infrastructure is mine. It began as a WhatsApp bulk-messaging tool with an AI
+        chatbot and grew into an internal operations suite: campaigns, an AI-powered inbox, reading tender BOQs,
+        generating quotations, vendor KYC, staff and technician registration, plus a factory suite with a real-time
+        supervisor view, machine operators, attendance, live “who is doing what” tracking, and order and production
+        management.
       </>
     ),
     overview:
-      "The Sudarshan Pipes AI Assistant is a multi-tenant WhatsApp business automation suite built by Bhavesh Kumar Tiwari as AI Marketing Agents Engineer at Sudarshan Pipes (SEPL), a PVC and HDPE pipe manufacturer in Bengaluru. It combines bulk WhatsApp campaigns, an AI inbox that answers from the company knowledge base, tender BOQ extraction into GST quotations, AI tools for sales staff, and vendor KYC and staff registration forms.",
+      "The Sudarshan Pipes AI Assistant is a multi-tenant WhatsApp business automation suite built single-handedly by Bhavesh Kumar Tiwari as AI Marketing Agents Engineer at Sudarshan Pipes (SEPL), a PVC and HDPE pipe manufacturer in Bengaluru. He built the entire system and all of its infrastructure alone, with no team. It combines bulk WhatsApp campaigns, an AI inbox that answers from the company knowledge base, tender BOQ extraction into GST quotations, AI tools for sales staff, vendor KYC and staff registration forms, and a factory suite with a real-time supervisor view, machine operator tracking, attendance, live “who is doing what” visibility, and order and production management.",
     features: [
       "Two WhatsApp providers: a QR-linked WhatsApp Web session per user, or the official Business Cloud API with templates and delivery receipts",
       "AI inbox: Hinglish-aware opt-outs, human handoff, and replies grounded in an uploaded Knowledge Base (internal-only docs never reach customers)",
@@ -62,9 +65,16 @@ export const products: Product[] = [
       "AI tools for staff: Ask AI, a sales Copilot, an Image Lead Extractor and photo-based pipe identification",
       "Public Vendor KYC, multi-language technician registration, and an employee self-registration and staff directory",
       "Secrets encrypted with AES-256-GCM, every query scoped to one user, and shared workspaces with owner-only settings",
+      "Factory real-time supervisor: live floor view that updates as machines and operators work",
+      "Machine operator tracking: which operator is on which machine, and for how long",
+      "Attendance: staff and operator check-in and check-out, with a daily attendance view",
+      "Live “who is doing what” surveillance: a real-time view of every person and activity on the floor",
+      "Order management: track orders from entry to dispatch",
+      "Production management: plan and track production runs, output and progress",
     ],
     results: [
-      "One platform covering campaigns, the AI inbox, BOQ-to-quotation, vendor KYC and staff registration",
+      "Built single-handedly, with no team: I designed, built and deployed the full stack and all infrastructure alone",
+      "One platform covering campaigns, the AI inbox, BOQ-to-quotation, vendor KYC, staff registration, factory supervision, attendance, live tracking, and order and production management",
       "About 60 smoke-test scripts plus a dedicated campaign-reliability suite",
       "Automatic safety stops and business-hours sending protect the company's WhatsApp account",
       "TODO: measurable impact, e.g. messages sent per month, hours saved per quotation, reply time",
@@ -134,6 +144,24 @@ export const products: Product[] = [
         ],
       },
       {
+        title: "Factory floor and live supervision",
+        points: [
+          "Real-time supervisor view: a live dashboard of the factory floor that updates as machines and operators work.",
+          "Machine operator tracking: see which operator is on which machine and for how long.",
+          "Attendance: operators and staff check in and out, with a daily attendance view.",
+          "Live “who is doing what” view: a real-time list of every person and activity on the floor, so the supervisor can act at once.",
+          "Built into the same suite and the same real-time backend as the WhatsApp features.",
+        ],
+      },
+      {
+        title: "Orders and production",
+        points: [
+          "Order management: orders move from entry to dispatch, with their status visible in one place.",
+          "Production management: plan and track production runs, daily output and progress against the plan.",
+          "All of it runs on the same stack, built and deployed by one person, with no team.",
+        ],
+      },
+      {
         title: "Data, security and testing",
         points: [
           "API keys, WhatsApp tokens and sessions encrypted at rest with AES-256-GCM.",
@@ -143,8 +171,8 @@ export const products: Product[] = [
         ],
       },
     ],
-    cta: { label: "Explore Sudarshan AI", href: productLinks.sudarshan.live },
-    secondary: [],
+    cta: { label: "Explore Sudarshan AI", href: productLinks.sudarshan.demo },
+    secondary: [{ label: "Open the app", href: productLinks.sudarshan.live, icon: PlayCircle }],
     mockup: <SudarshanMockup />,
   },
   {
