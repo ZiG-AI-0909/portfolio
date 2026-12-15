@@ -4,9 +4,8 @@ import SectionHeading from "@/components/SectionHeading";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { products, secondaryLinks, type Product } from "@/lib/products";
 import { external, isFilled } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
-const ProductShowcase = ({ product, reverse }: { product: Product; reverse?: boolean }) => {
+const ProductShowcase = ({ product }: { product: Product }) => {
   const accent = (alpha = 1) => `hsl(var(${product.accentVar}) / ${alpha})`;
   const label = (text: string) => (
     <h4 className="font-mono text-[11px] uppercase tracking-widest" style={{ color: accent() }}>
@@ -23,11 +22,11 @@ const ProductShowcase = ({ product, reverse }: { product: Product; reverse?: boo
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 h-80 w-[36rem] rounded-full blur-3xl"
-        style={{ background: accent(0.12), [reverse ? "left" : "right"]: "-8rem" }}
+        className="pointer-events-none absolute -top-40 right-[-8rem] h-80 w-[36rem] rounded-full blur-3xl"
+        style={{ background: accent(0.12) }}
       />
 
-      <div className={cn("relative grid items-center gap-10 lg:grid-cols-2 lg:gap-14", reverse && "lg:[&>*:first-child]:order-2")}>
+      <div className="relative grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
         <Reveal className="min-w-0">
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-mono text-xs" style={{ color: accent() }}>
@@ -55,44 +54,7 @@ const ProductShowcase = ({ product, reverse }: { product: Product; reverse?: boo
             <p className="mt-2 leading-relaxed text-muted-foreground">{product.summary}</p>
           </div>
 
-          <Stagger className="mt-5 space-y-3" gap={0.05}>
-            {product.features.map(f => (
-              <StaggerItem key={f} className="flex gap-3 text-sm leading-relaxed text-foreground/90">
-                <span
-                  className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md"
-                  style={{ background: accent(0.12), color: accent() }}
-                >
-                  <Check size={12} strokeWidth={3} aria-hidden />
-                </span>
-                {f}
-              </StaggerItem>
-            ))}
-          </Stagger>
-
-          <div className="mt-7">
-            {label("Tech stack")}
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {product.tech.map(t => (
-                <li key={t} className="chip">
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="mt-7">
-            {label("Results")}
-            <ul className="mt-3 space-y-2">
-              {product.results.filter(isFilled).map(r => (
-                <li key={r} className="flex gap-2.5 text-sm leading-relaxed text-foreground/90">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: accent() }} aria-hidden />
-                  {r}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href={product.cta.href}
               {...external}
@@ -112,11 +74,53 @@ const ProductShowcase = ({ product, reverse }: { product: Product; reverse?: boo
           </div>
         </Reveal>
 
-        <Reveal delay={0.1} className="min-w-0 lg:pt-8">
+        <Reveal delay={0.1} className="min-w-0">
           {product.mockup}
           <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-widest text-muted-foreground/70">
             Illustrative interface, not a screenshot
           </p>
+        </Reveal>
+      </div>
+
+      <Reveal className="relative mt-10 border-t border-white/[0.07] pt-8">
+        {label("Key features")}
+        <Stagger className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2" gap={0.04}>
+          {product.features.map(f => (
+            <StaggerItem key={f} className="flex gap-3 text-sm leading-relaxed text-foreground/90">
+              <span
+                className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md"
+                style={{ background: accent(0.12), color: accent() }}
+              >
+                <Check size={12} strokeWidth={3} aria-hidden />
+              </span>
+              {f}
+            </StaggerItem>
+          ))}
+        </Stagger>
+      </Reveal>
+
+      <div className="relative mt-10 grid gap-8 border-t border-white/[0.07] pt-8 md:grid-cols-2 md:gap-12">
+        <Reveal className="min-w-0">
+          {label("Tech stack")}
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {product.tech.map(t => (
+              <li key={t} className="chip">
+                {t}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <Reveal delay={0.05} className="min-w-0">
+          {label("Results")}
+          <ul className="mt-3 space-y-2">
+            {product.results.filter(isFilled).map(r => (
+              <li key={r} className="flex gap-2.5 text-sm leading-relaxed text-foreground/90">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: accent() }} aria-hidden />
+                {r}
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
 
@@ -159,8 +163,8 @@ const FeaturedProducts = () => (
         lead="A multi-tenant WhatsApp automation platform for a manufacturing business, an AI Discord bot with its own management dashboard, and a 10-language e-commerce store for retail and wholesale buyers."
       />
       <div className="space-y-10 sm:space-y-14">
-        {products.map((p, i) => (
-          <ProductShowcase key={p.id} product={p} reverse={i % 2 === 1} />
+        {products.map(p => (
+          <ProductShowcase key={p.id} product={p} />
         ))}
       </div>
     </div>
