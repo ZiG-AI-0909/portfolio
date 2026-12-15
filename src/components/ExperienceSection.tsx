@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Briefcase, Zap, ShoppingBag, TrendingUp, Building2 } from "lucide-react";
+import { Briefcase, CalendarDays, Zap, ShoppingBag, TrendingUp, Building2 } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { isFilled } from "@/lib/site";
@@ -102,44 +102,56 @@ const experiences: Experience[] = [
 ];
 
 const ExperienceSection = () => (
-  <section id="experience" aria-labelledby="experience-title" className="section border-t border-white/[0.05] bg-surface-1/40">
+  <section id="experience" aria-labelledby="experience-title" className="section section-alt">
     <div className="container-content">
-      <SectionHeading id="experience-title" label="Experience" title="Timeline of product impact and delivery" />
+      <SectionHeading
+        id="experience-title"
+        label="Experience"
+        title="Timeline of product impact and delivery"
+        lead="Hands-on work across AI automation, e-commerce, sales operations and client delivery."
+      />
 
-      <ol className="relative space-y-6 sm:border-l sm:border-white/[0.08] sm:pl-10">
+      <ol className="relative space-y-5 sm:border-l sm:border-white/[0.08] sm:pl-11">
         {experiences.filter(exp => isFilled(exp.title)).map(exp => (
           <li key={`${exp.company}-${exp.title}`} className="relative">
             <span
               aria-hidden
-              className="absolute -left-[2.85rem] top-8 hidden h-3 w-3 rounded-full border-2 border-primary bg-background sm:block"
+              className="absolute -left-[2.94rem] top-9 hidden h-3.5 w-3.5 rounded-full border-[3px] border-primary bg-background shadow-[0_0_0_4px_hsl(var(--background))] sm:block"
             />
             <Reveal>
-              <article className="surface card-interactive p-6 sm:p-8">
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+              <article className="surface card-interactive p-6 sm:p-7">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
                   <div className="min-w-0">
-                    <p className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-                      <exp.icon size={15} className="text-primary" aria-hidden />
-                      {exp.company}
+                    <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-sm text-muted-foreground">
+                      <exp.icon size={15} className="shrink-0 text-primary" aria-hidden />
+                      <span className="font-medium text-foreground/90">{exp.company}</span>
                       {exp.type && (
-                        <span className="rounded-full border border-white/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-foreground/80">
+                        <span className="rounded-full border border-white/[0.09] bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                           {exp.type}
                         </span>
                       )}
                     </p>
-                    <h3 className="mt-2 text-xl font-semibold text-foreground">{exp.title}</h3>
-                    <p className="mt-1 font-mono text-xs text-muted-foreground">{exp.period}</p>
+                    <h3 className="mt-2.5 text-xl font-semibold leading-snug tracking-[-0.015em] text-foreground sm:text-[1.35rem]">
+                      {exp.title}
+                    </h3>
                   </div>
-                  <ul className="flex flex-wrap gap-1.5 lg:max-w-xs lg:justify-end" aria-label="Highlights">
-                    {exp.metrics.map(metric => (
-                      <li key={metric} className="chip font-mono text-[11px]">
-                        {metric}
-                      </li>
-                    ))}
-                  </ul>
+
+                  <div className="flex shrink-0 flex-col gap-2.5 lg:items-end">
+                    <p className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/[0.07] bg-white/[0.025] px-3 py-1 font-mono text-[11px] text-muted-foreground">
+                      <CalendarDays size={12} aria-hidden /> {exp.period}
+                    </p>
+                    <ul className="flex flex-wrap gap-1.5 lg:justify-end" aria-label="Highlights">
+                      {exp.metrics.map(metric => (
+                        <li key={metric} className="chip px-2.5 py-0.5 font-mono text-[10.5px]">
+                          {metric}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
 
-                <p className="mt-5 text-foreground/90">{exp.impact}</p>
-                <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-5 text-[15px] leading-relaxed text-foreground/90">{exp.impact}</p>
+                <ul className="mt-4 space-y-2.5 border-t border-white/[0.06] pt-4 text-sm leading-relaxed text-muted-foreground">
                   {exp.bullets.map(bullet => (
                     <li key={bullet} className="flex gap-3">
                       <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" aria-hidden />

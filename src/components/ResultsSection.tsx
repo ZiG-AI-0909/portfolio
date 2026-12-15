@@ -17,7 +17,7 @@ const shipped = [
 ];
 
 const ResultsSection = () => (
-  <section id="results" aria-labelledby="results-title" className="section border-t border-white/[0.05] bg-surface-1/40">
+  <section id="results" aria-labelledby="results-title" className="section section-alt">
     <div className="container-content">
       <SectionHeading
         id="results-title"
@@ -29,22 +29,28 @@ const ResultsSection = () => (
       <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map(s => (
           <StaggerItem key={s.label} className="h-full">
-            <div className="surface h-full p-6">
-              <s.icon size={20} className="text-primary" aria-hidden />
-              <p className="mt-5 font-display text-4xl font-bold text-foreground">{s.value}</p>
-              <p className="mt-2 text-sm font-medium text-foreground/90">{s.label}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{s.detail}</p>
+            <div className="surface card-interactive group h-full p-6">
+              <div className="flex items-start justify-between gap-3">
+                <span className="icon-tile h-10 w-10 rounded-[0.7rem] transition-colors duration-300 group-hover:border-primary/35 group-hover:bg-primary/[0.12]">
+                  <s.icon size={19} aria-hidden />
+                </span>
+              </div>
+              <p className="text-gradient mt-6 font-display text-[2.5rem] font-bold leading-none tracking-[-0.04em] tabular-nums">
+                {s.value}
+              </p>
+              <p className="mt-4 text-sm font-semibold text-foreground">{s.label}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.detail}</p>
             </div>
           </StaggerItem>
         ))}
       </Stagger>
 
-      <Reveal className="mt-4">
-        <div className="surface flex flex-col gap-4 p-6 sm:p-7 lg:flex-row lg:items-center lg:gap-8">
-          <p className="shrink-0 font-mono text-xs uppercase tracking-[0.2em] text-primary">Shipped impact</p>
+      <Reveal className="mt-5">
+        <div className="inset-panel flex flex-col gap-5 p-6 sm:p-7 lg:flex-row lg:items-center lg:gap-8">
+          <p className="shrink-0 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-primary">Shipped impact</p>
           <ul className="grid flex-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {shipped.map(item => (
-              <li key={item} className="flex items-start gap-2.5 text-sm text-foreground/90">
+              <li key={item} className="flex items-start gap-2.5 text-sm leading-snug text-foreground/90">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
                 {item}
               </li>

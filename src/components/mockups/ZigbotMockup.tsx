@@ -160,7 +160,7 @@ const ZigbotMockup = () => {
           <span className="ml-2 truncate font-mono text-[11px] text-muted-foreground">ZiG's server</span>
         </div>
 
-        <div className="flex h-[340px] lg:h-[440px]">
+        <div className="flex min-h-[390px] lg:h-[440px]">
           <div className="hidden w-14 shrink-0 flex-col items-center gap-2 border-r border-white/[0.05] bg-black/20 py-3 sm:flex">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-zig font-display text-xs font-bold text-zig-1">Z</span>
             <span className="h-px w-6 bg-white/10" />

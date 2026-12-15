@@ -26,15 +26,17 @@ const CertificationsSection = () => {
   if (!items.length) return null;
 
   return (
-    <section id="certifications" aria-labelledby="certifications-title" className="section border-t border-white/[0.05]">
+    <section id="certifications" aria-labelledby="certifications-title" className="section">
       <div className="container-content">
         <SectionHeading id="certifications-title" label="Certifications" title="Courses and credentials" />
         <Stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map(c => (
             <StaggerItem key={c.name} className="h-full">
-              <article className="surface flex h-full flex-col p-6">
-                <Award size={20} className="text-primary" aria-hidden />
-                <h3 className="mt-4 text-base font-semibold text-foreground">{c.name}</h3>
+              <article className="surface card-interactive flex h-full flex-col p-6">
+                <span className="icon-tile h-10 w-10 rounded-[0.7rem]">
+                  <Award size={19} aria-hidden />
+                </span>
+                <h3 className="mt-5 text-base font-semibold text-foreground">{c.name}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
                   {c.issuer}
                   {isFilled(c.year) && ` · ${c.year}`}

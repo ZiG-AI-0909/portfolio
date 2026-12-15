@@ -89,7 +89,7 @@ const projects: Project[] = [
 ];
 
 const MoreWorkSection = () => (
-  <section id="more-work" aria-labelledby="more-work-title" className="section border-t border-white/[0.05]">
+  <section id="more-work" aria-labelledby="more-work-title" className="section">
     <div className="container-content">
       <SectionHeading
         id="more-work-title"
@@ -104,18 +104,18 @@ const MoreWorkSection = () => (
           const wide = projects.length % 2 === 1 && i === projects.length - 1;
           return (
             <StaggerItem key={p.name} className={wide ? "h-full lg:col-span-2" : "h-full"}>
-              <article className="surface card-interactive flex h-full flex-col p-6 sm:p-8">
-                <div className="flex items-start justify-between gap-4">
+              <article className="surface card-interactive flex h-full flex-col p-6 sm:p-7">
+                <div className="flex items-start gap-4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] font-mono text-[11px] font-medium text-primary">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   <div className="min-w-0">
-                    <p className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider">
-                      <span className="text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="text-primary">{p.type}</span>
-                    </p>
-                    <h3 className="mt-3 text-xl font-bold leading-snug text-foreground">{p.name}</h3>
+                    <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-primary">{p.type}</p>
+                    <h3 className="mt-1.5 text-xl font-bold leading-snug tracking-[-0.02em] text-foreground">{p.name}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">{p.company}</p>
                   </div>
                 </div>
-  
+
                 <dl className={cn("mt-6 space-y-4 text-sm leading-relaxed", wide && "lg:grid lg:grid-cols-3 lg:gap-8 lg:space-y-0")}>
                   {[
                     { label: "Problem", text: p.problem },
@@ -123,21 +123,21 @@ const MoreWorkSection = () => (
                     { label: "Result", text: p.result },
                   ].map(row => (
                     <div key={row.label}>
-                      <dt className="font-mono text-[10px] uppercase tracking-widest text-accent">{row.label}</dt>
-                      <dd className="mt-1 text-muted-foreground">{row.text}</dd>
+                      <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-accent">{row.label}</dt>
+                      <dd className="mt-1.5 text-muted-foreground">{row.text}</dd>
                     </div>
                   ))}
                 </dl>
-  
+
                 <div className={cn("mt-6 grid grid-cols-3 gap-2", wide && "lg:max-w-md")}>
                   {p.metrics.map(m => (
-                    <div key={m.label} className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-2 py-3 text-center">
-                      <p className="font-display text-lg font-bold text-foreground">{m.value}</p>
+                    <div key={m.label} className="inset-panel px-2 py-3 text-center">
+                      <p className="font-display text-lg font-bold tracking-tight text-foreground">{m.value}</p>
                       <p className="mt-0.5 text-[11px] text-muted-foreground">{m.label}</p>
                     </div>
                   ))}
                 </div>
-  
+
                 <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={`${p.name} tech stack`}>
                   {p.stack.map(t => (
                     <li key={t} className="chip">
@@ -145,7 +145,7 @@ const MoreWorkSection = () => (
                     </li>
                   ))}
                 </ul>
-  
+
                 {p.links.length > 0 && (
                   <div className="mt-auto flex flex-wrap gap-2 pt-6">
                     {p.links.map(link => (
@@ -153,9 +153,10 @@ const MoreWorkSection = () => (
                         key={link.label}
                         href={link.href}
                         {...external}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs font-medium text-foreground/90 transition-colors hover:border-primary/50 hover:text-foreground"
+                        className="group inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-white/[0.1] bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-foreground/90 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:bg-white/[0.06] hover:text-white"
                       >
-                        <link.icon size={13} aria-hidden /> {link.label} <ArrowUpRight size={12} aria-hidden />
+                        <link.icon size={13} aria-hidden /> {link.label}
+                        <ArrowUpRight size={12} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
                       </a>
                     ))}
                   </div>

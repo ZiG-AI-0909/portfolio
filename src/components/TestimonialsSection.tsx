@@ -25,13 +25,13 @@ const TestimonialsSection = () => {
   if (!items.length) return null;
 
   return (
-    <section id="testimonials" aria-labelledby="testimonials-title" className="section border-t border-white/[0.05]">
+    <section id="testimonials" aria-labelledby="testimonials-title" className="section section-alt">
       <div className="container-content">
         <SectionHeading id="testimonials-title" label="Testimonials" title="What people I've worked with say" />
         <Stagger className="grid gap-4 lg:grid-cols-2">
           {items.map(t => (
             <StaggerItem key={t.name} className="h-full">
-              <figure className="surface flex h-full flex-col p-6 sm:p-8">
+              <figure className="surface-elevated flex h-full flex-col p-6 sm:p-8">
                 <Quote size={22} className="text-accent" aria-hidden />
                 <blockquote className="mt-4 flex-1 leading-relaxed text-foreground/90">“{t.quote}”</blockquote>
                 <figcaption className="mt-5 text-sm">

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, Mail } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { contact, external, navLinks } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -64,9 +64,12 @@ const Navbar = () => {
       }
     };
     const onResize = () => window.innerWidth >= 768 && setOpen(false);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     document.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     return () => {
+      document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
     };
@@ -76,34 +79,41 @@ const Navbar = () => {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={cn(
-          "border-b transition-colors duration-300",
-          scrolled || open ? "border-white/[0.06] bg-background/75 backdrop-blur-xl" : "border-transparent",
+          "transition-[background-color,border-color,box-shadow] duration-300",
+          open
+            ? "border-b border-white/[0.07] bg-background/[0.98] shadow-[0_16px_48px_-32px_rgba(0,0,0,0.95)] backdrop-blur-xl"
+            : scrolled
+              ? "border-b border-white/[0.07] bg-background/85 shadow-[0_16px_48px_-32px_rgba(0,0,0,0.95)] backdrop-blur-xl"
+              : "border-b border-transparent bg-gradient-to-b from-background/70 to-transparent",
         )}
       >
         <nav aria-label="Primary" className="container-content flex h-[var(--nav-height)] items-center justify-between gap-4">
-          <a href="/" className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-foreground">
+          <a
+            href="/"
+            className="group flex items-center gap-2.5 rounded-lg font-display text-lg font-bold tracking-tight text-foreground"
+          >
             <span className="logo-mark">
               <img src="/logo.png" alt="" width={28} height={28} className="h-7 w-7 rounded-md" />
             </span>
-            Bhavesh
+            Bhavesh<span className="text-primary transition-transform duration-300 group-hover:translate-x-0.5">.</span>
           </a>
 
-          <ul className="hidden items-center gap-1 md:flex">
+          <ul className="hidden items-center gap-0.5 rounded-full border border-white/[0.06] bg-white/[0.025] p-1 md:flex">
             {navLinks.map(l => (
               <li key={l.id}>
                 <a
                   href={`/#${l.id}`}
                   aria-current={active === l.id ? "location" : undefined}
                   className={cn(
-                    "relative rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                    active === l.id ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                    "relative block rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200 lg:px-4",
+                    active === l.id ? "bg-white/[0.07] text-foreground" : "text-muted-foreground hover:bg-white/[0.04] hover:text-foreground",
                   )}
                 >
                   {l.label}
                   {active === l.id && (
                     <motion.span
                       layoutId="nav-active"
-                      className="absolute inset-x-3 -bottom-px h-px bg-primary"
+                      className="absolute inset-x-4 -bottom-px h-px rounded-full bg-primary"
                       transition={{ type: "spring", stiffness: 400, damping: 34 }}
                     />
                   )}
@@ -112,7 +122,7 @@ const Navbar = () => {
             ))}
           </ul>
 
-          <a href={contact.hireMeGmail} {...external} className="btn-primary hidden px-4 py-2.5 md:inline-flex">
+          <a href={contact.hireMeGmail} {...external} className="btn-primary hidden px-4 py-2 lg:inline-flex">
             Let's work together <ArrowUpRight size={15} aria-hidden />
           </a>
 
@@ -120,7 +130,7 @@ const Navbar = () => {
             ref={toggleRef}
             type="button"
             onClick={() => setOpen(o => !o)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-foreground md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-foreground transition-colors hover:border-white/20 hover:bg-white/[0.06] md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -138,25 +148,29 @@ const Navbar = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
-              className="border-t border-white/[0.06] md:hidden"
+              className="max-h-[calc(100svh-var(--nav-height))] overflow-y-auto border-t border-white/[0.06] md:hidden"
             >
-              <ul className="container-content flex flex-col gap-1 py-4">
-                {navLinks.map(l => (
-                  <li key={l.id}>
-                    <a
-                      href={`/#${l.id}`}
-                      onClick={() => setOpen(false)}
-                      aria-current={active === l.id ? "location" : undefined}
-                      className={cn(
-                        "block rounded-xl px-4 py-3 text-base font-medium",
-                        active === l.id ? "bg-white/[0.05] text-foreground" : "text-muted-foreground",
-                      )}
-                    >
-                      {l.label}
-                    </a>
-                  </li>
-                ))}
-                <li className="pt-2">
+              <div className="container-content py-5">
+                <ul className="flex flex-col gap-1">
+                  {navLinks.map(l => (
+                    <li key={l.id}>
+                      <a
+                        href={`/#${l.id}`}
+                        onClick={() => setOpen(false)}
+                        aria-current={active === l.id ? "location" : undefined}
+                        className={cn(
+                          "flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors",
+                          active === l.id ? "bg-white/[0.06] text-foreground" : "text-muted-foreground hover:bg-white/[0.04] hover:text-foreground",
+                        )}
+                      >
+                        {l.label}
+                        {active === l.id && <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-4 border-t border-white/[0.06] pt-4">
                   <a
                     href={contact.hireMeGmail}
                     {...external}
@@ -165,8 +179,15 @@ const Navbar = () => {
                   >
                     Let's work together <ArrowUpRight size={15} aria-hidden />
                   </a>
-                </li>
-              </ul>
+                  <a
+                    href={`mailto:${contact.email}`}
+                    onClick={() => setOpen(false)}
+                    className="mt-3 flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <Mail size={14} aria-hidden /> {contact.email}
+                  </a>
+                </div>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>

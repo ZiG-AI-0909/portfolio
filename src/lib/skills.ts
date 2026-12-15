@@ -17,7 +17,11 @@ export const skillGroups = [
     items: ["React", "TypeScript", "Next.js", "Vite", "Tailwind CSS", "shadcn/ui", "i18next", "Framer Motion"],
   },
   {
-    label: "Tools",
-    items: ["Vercel", "Render", "GitHub", "GitHub Codex", "Google Analytics", "Canva", "CRM Management", "SEO", "Meesho", "Etsy"],
+    label: "Cloud & Delivery",
+    items: ["Vercel", "Render", "GitHub", "GitHub Codex", "Google Analytics"],
+  },
+  {
+    label: "Growth & Commerce",
+    items: ["Canva", "SEO", "Meesho", "Etsy", "CRM Management"],
   },
 ];
