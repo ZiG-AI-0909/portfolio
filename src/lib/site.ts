@@ -31,7 +31,7 @@ export const isFilled = (value?: string): value is string => !!value && !value.s
 
 export const productLinks = {
   zigbot: {
-    live: "https://zigbotai.vercel.app",
+    live: "https://zigbot.in/",
     discord: "https://discord.com/oauth2/authorize?client_id=1539530458390593576",
   },
   sudarshan: {

@@ -143,14 +143,13 @@ const Navbar = () => {
           {open && (
             <motion.div
               id="mobile-menu"
-              ref={menuRef}
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
               className="max-h-[calc(100svh-var(--nav-height))] overflow-y-auto border-t border-white/[0.06] md:hidden"
             >
-              <div className="container-content py-5">
+              <div ref={menuRef} className="container-content py-5">
                 <ul className="flex flex-col gap-1">
                   {navLinks.map(l => (
                     <li key={l.id}>

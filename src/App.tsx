@@ -16,8 +16,10 @@ export const AppRoutes = () => (
   </MotionConfig>
 );
 
+const routerFuture = { v7_startTransition: true, v7_relativeSplatPath: true } as const;
+
 const App = () => (
-  <BrowserRouter>
+  <BrowserRouter future={routerFuture}>
     <AppRoutes />
   </BrowserRouter>
 );

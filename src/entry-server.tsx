@@ -7,7 +7,7 @@ export { siteUrl } from "./lib/site";
 
 export const render = (url: string) =>
   renderToString(
-    <StaticRouter location={url}>
+    <StaticRouter location={url} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <AppRoutes />
     </StaticRouter>,
   );
